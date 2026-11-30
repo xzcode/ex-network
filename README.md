@@ -1,5 +1,7 @@
 # Network EX
 
+<img src="assets/ex-brand/icon.png" width="80" height="80" alt="Network EX logo" />
+
 自主开发的跨平台虚拟局域网工具：端到端加密、P2P 直连优先、中继兜底、完全自托管。
 
 当前状态：0.8.2-dev-m8。Linux 组网及移动端共享数据面实测通过，Android Debug APK 已构建并通过签名及16KiB静态检查；iOS 原生源码、Go package 与 Objective-C 绑定已完成，Xcode 编译/签名/真机未验收。详见 [M8c 实现与验收](docs/M8C_IMPLEMENTATION.md)、[iOS 构建](apps/ios/README.md)、[阶段状态](docs/STATUS.md)。

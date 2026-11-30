@@ -28,6 +28,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: $(NETWORK_EX_BUNDLE_ID)
         INFOPLIST_FILE: App/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGN_ENTITLEMENTS: App/NetworkEX.entitlements
         SWIFT_OBJC_BRIDGING_HEADER: App/NetworkEX-Bridging-Header.h
         TARGETED_DEVICE_FAMILY: "1,2"
