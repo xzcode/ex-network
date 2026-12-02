@@ -1,0 +1,75 @@
+name: Windows EX Network name migration
+on:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/windows-name-migration.yml'
+      - 'scripts/test-windows-name-migration.py'
+      - 'apps/desktop/src-tauri/windows/legacy-name-guard.nsh'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: windows-name-migration-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  migrate:
+    if: github.ref == 'refs/heads/master'
+    runs-on: windows-2025
+    timeout-minutes: 40
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_TERM_COLOR: always
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm original build provenance
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $a=gh api repos/$env:GITHUB_REPOSITORY/actions/artifacts/15102937621 | ConvertFrom-Json
+          if ($LASTEXITCODE -ne 0 -or $a.expired -or $a.name -ne 'network-ex-desktop-windows-x64' -or $a.workflow_run.id -ne 45791414659 -or $a.workflow_run.head_sha -ne '8217de69f332ea5413aa23b34fd9ed1d7f1ae2c7' -or $a.digest -ne 'sha256:ac349da61b38f68bd6d55f0ea78a172007082ecd625222062ecbe4b9523f2c7e') {
+            throw 'Original artifact unavailable or provenance changed'
+          }
+      - uses: actions/download-artifact@v4
+        with:
+          name: network-ex-desktop-windows-x64
+          run-id: 45791414659
+          github-token: ${{ github.token }}
+          path: legacy-artifact
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          registry-url: 'https://registry.npmjs.org'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build exact new name NSIS installer
+        shell: bash
+        run: |
+          rustup update stable
+          rustup default stable
+          rustup target add x86_64-pc-windows-msvc
+          node scripts/build-desktop-sidecar.mjs x86_64-pc-windows-msvc
+          cd apps/desktop
+          npm ci --registry=https://registry.npmjs.org --no-audit --no-fund --fetch-retries=2
+          npm run tauri -- build --target x86_64-pc-windows-msvc --bundles nsis
+      - name: Collect and verify real installers
+        shell: bash
+        run: python scripts/collect-desktop-artifacts.py x86_64-pc-windows-msvc windows-x64
+      - name: Native old-name guard, data-preserving migration and new window
+        shell: pwsh
+        run: python scripts/test-windows-name-migration.py legacy-artifact artifacts/desktop-windows-x64 artifacts/name-migration/result.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ex-network-name-migration-evidence
+          path: artifacts/name-migration/result.json
+          if-no-files-found: warn
+          retention-days: 7
