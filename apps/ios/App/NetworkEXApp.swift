@@ -37,18 +37,18 @@ final class NetworkModel: ObservableObject {
             ($0.protocolConfiguration as? NETunnelProviderProtocol)?.providerBundleIdentifier == providerID
         }
         guard ours.count <= 1 else {
-            throw failure("Multiple Network EX VPN profiles; remove duplicates in Settings")
+            throw failure("Multiple EX Network VPN profiles; remove duplicates in Settings")
         }
         if let existing = ours.first { return existing }
         guard create else { return nil }
         let item = NETunnelProviderManager()
         let proto = NETunnelProviderProtocol()
         proto.providerBundleIdentifier = providerID
-        proto.serverAddress = "Network EX"
+        proto.serverAddress = "EX Network"
         // No credentials, invitation or file path in providerConfiguration.
         proto.providerConfiguration = ["schema": 1]
         item.protocolConfiguration = proto
-        item.localizedDescription = "Network EX"
+        item.localizedDescription = "EX Network"
         item.isEnabled = true
         item.isOnDemandEnabled = false
         try await item.saveToPreferences()
@@ -237,7 +237,7 @@ struct ContentView: View {
                     }
                 }
             }
-            .navigationTitle("Network EX")
+            .navigationTitle("EX Network")
             .confirmationDialog("Delete local identity? The server device is not revoked.", isPresented: $confirmForget) {
                 Button("Forget local identity", role: .destructive) { Task { await model.forget() } }
                 Button("Cancel", role: .cancel) {}

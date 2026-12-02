@@ -40,7 +40,7 @@ nsenter -t "$pe" -n ip addr add 93.184.216.35/24 dev externale
 nsenter -t "$pe" -n ip route add default via 93.184.216.1
 nsenter -t "$pb" -n sysctl -qw net.ipv4.ip_forward=1
 nsenter -t "$pa" -n ip route add default via 192.0.2.3
-# Admin-configured NAT; Network EX does not change gateway forwarding/NAT.
+# Admin-configured NAT; EX Network does not change gateway forwarding/NAT.
 nsenter -t "$pb" -n iptables -t nat -A POSTROUTING -s 10.88.0.0/24 -o uplinkb -j MASQUERADE
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=192.0.2.1 -addext subjectAltName=IP:192.0.2.1 -keyout "$D/tls.key" -out "$D/tls.crt" >/dev/null 2>&1
 "$S" issuer-keygen -out "$D/issuer.key" > "$D/issuer.pub"
@@ -79,7 +79,7 @@ def getadmin():return login("test-admin",(d/"password").read_text().strip())
 cmd=sys.argv[1]
 if cmd=="setup":
  assert api("/healthz")["status"]=="ok"
- with urllib.request.urlopen(base,context=ctx) as r:assert b"Network EX" in r.read() and "script-src 'self'" in r.headers["Content-Security-Policy"]
+ with urllib.request.urlopen(base,context=ctx) as r:assert b"EX Network" in r.read() and "script-src 'self'" in r.headers["Content-Security-Policy"]
  api("/api/v1/networks",expect=401)
  t=getadmin()
  u=api("/api/v1/users","POST",dict(login="member1",password="m3-member-strong-password"),t,201)
@@ -261,5 +261,5 @@ echo "PASS: withdrawn grant cannot leak selected traffic while agent is running"
 kill "$agenta";wait "$agenta"
 if nsenter -t "$pa" -n nft list table inet nexexit_nex0 >/dev/null 2>&1;then echo "FAIL: firewall table leaked on graceful stop";exit 1;fi
 probe 93.184.216.34 192.0.2.2
-echo "PASS: explicit stop removes only Network EX output filter and restores normal route"
+echo "PASS: explicit stop removes only EX Network output filter and restores normal route"
 echo "M6b selective exit integration PASS"

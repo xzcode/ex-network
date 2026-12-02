@@ -10,4 +10,4 @@ if /bin/launchctl print system/com.xzcode.networkex.agent >/dev/null 2>&1;then e
 /usr/bin/install -o root -g wheel -m 0755 "$here/agent-launch.sh" /usr/local/libexec/network-ex/agent-launch.sh
 /usr/bin/install -o root -g wheel -m 0644 "$here/com.xzcode.networkex.agent.plist" /Library/LaunchDaemons/com.xzcode.networkex.agent.plist
 /bin/launchctl bootstrap system /Library/LaunchDaemons/com.xzcode.networkex.agent.plist
-echo "Local macOS admin group is authorized to control Network EX. Verify signing and platform permissions before deployment."
+echo "Local macOS admin group is authorized to control EX Network. Verify signing and platform permissions before deployment."

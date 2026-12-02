@@ -27,7 +27,7 @@ sidecar = ROOT / "apps/desktop/src-tauri/binaries" / ("network-ex-agent-" + targ
 shutil.copy2(sidecar, out / ("network-ex-agent.exe" if platform == "windows" else "network-ex-agent"))
 shutil.copytree(ROOT / "deploy" / platform, out / "agent-service")
 (out / "README.txt").write_text(
-    "Network EX development artifacts. Native installation and network runtime are not certified.\n"
+    "EX Network development artifacts. Native installation and network runtime are not certified.\n"
     "The desktop program is not the privileged Agent service. Install the matching Agent\n"
     "using the candidate scripts in agent-service only after reviewing their requirements.\n"
     "Windows requires an official matching signed Wintun DLL; current pipe requires elevated admin.\n"

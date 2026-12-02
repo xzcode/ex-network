@@ -3,9 +3,9 @@
 ## Actual results
 The public repository uses standard GitHub-hosted runners. Initial CI commit 52014cf triggered iOS run 45790798906 and desktop run 45790798986 (macOS arm64/Intel, Windows x64, Linux x64). Windows and macOS Intel reached and successfully built the matching Go Agent sidecar; both failed at npm ci with "Exit handler never called". Source package-lock.json had 98 resolved tarball URLs pointing to an HTTP Tencent mirror. Commit 8217de6 normalized only these resolved URLs to registry.npmjs.org HTTPS, preserved all integrity hashes and versions, and explicitly selected the official registry. Replacement desktop run 45791414659 triggered; do not claim installer success until artifacts are actually verified. macOS ARM64 tasks were still queued; this commit moves iOS native compilation to macos-15-intel, which supports Xcode cross-compilation of the ARM64 device and simulator slices. iOS upload is an unsigned app/extension ZIP, not an installable signed IPA. The desktop workflow collects DMG, NSIS or DEB plus matching Agent and candidate service scripts; desktop package versions 0.9.0, Go base 0.8.2-dev-m8. Neither hosted runner access nor sidecar compilation certifies actual native service/runtime.
 Links:
-- https://github.com/xzcode/network-ex/actions/runs/45790798986
-- https://github.com/xzcode/network-ex/actions/runs/45791414659
-- https://github.com/xzcode/network-ex/actions/workflows/ios-build.yml
+- https://github.com/xzcode/ex-network/actions/runs/45790798986
+- https://github.com/xzcode/ex-network/actions/runs/45791414659
+- https://github.com/xzcode/ex-network/actions/workflows/ios-build.yml
 - https://docs.github.com/en/actions/reference/runners/github-hosted-runners
 
 ## Linux development artifact

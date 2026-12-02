@@ -38,10 +38,10 @@ async fn agent_request(request:Request)->Result<serde_json::Value,String>{
 }
 fn main(){
  tauri::Builder::default().setup(|app|{
-  let show=MenuItem::with_id(app,"show","Show Network EX",true,None::<&str>)?;
-  let quit=MenuItem::with_id(app,"quit","Quit Network EX",true,None::<&str>)?;
+  let show=MenuItem::with_id(app,"show","Show EX Network",true,None::<&str>)?;
+  let quit=MenuItem::with_id(app,"quit","Quit EX Network",true,None::<&str>)?;
   let menu=Menu::with_items(app,&[&show,&quit])?;
-  let mut tray=TrayIconBuilder::new().menu(&menu).tooltip("Network EX");
+  let mut tray=TrayIconBuilder::new().menu(&menu).tooltip("EX Network");
   if let Some(icon)=app.default_window_icon(){tray=tray.icon(icon.clone())}
   tray.on_menu_event(|app,event|match event.id.as_ref(){
    "show"=>{if let Some(w)=app.get_webview_window("main"){let _=w.show();let _=w.set_focus();}},
@@ -49,5 +49,5 @@ fn main(){
   }).build(app)?;
   Ok(())
  }).on_window_event(|window,event|{if let WindowEvent::CloseRequested{api,..}=event{api.prevent_close();let _=window.hide();}})
- .invoke_handler(tauri::generate_handler![agent_request]).run(tauri::generate_context!()).expect("Network EX desktop failed");
+ .invoke_handler(tauri::generate_handler![agent_request]).run(tauri::generate_context!()).expect("EX Network desktop failed");
 }

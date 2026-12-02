@@ -34,7 +34,7 @@ public final class MainActivity extends Activity {
         ScrollView scroll=new ScrollView(this);LinearLayout content=new LinearLayout(this);
         content.setOrientation(LinearLayout.VERTICAL);content.setPadding(dp(20),dp(24),dp(20),dp(24));content.setBackgroundColor(Color.rgb(242,245,248));scroll.addView(content);setContentView(scroll);
         scroll.setOnApplyWindowInsetsListener((v,insets)->{v.setPadding(insets.getSystemWindowInsetLeft(),insets.getSystemWindowInsetTop(),insets.getSystemWindowInsetRight(),insets.getSystemWindowInsetBottom());return insets;});
-        TextView title=text("Network EX",26);title.setTextColor(Color.rgb(36,49,66));content.addView(title);
+        TextView title=text("EX Network",26);title.setTextColor(Color.rgb(36,49,66));content.addView(title);
         content.addView(text(getString(R.string.subtitle),14));
         enrollment=new LinearLayout(this);enrollment.setOrientation(LinearLayout.VERTICAL);content.addView(enrollment);
         server=field(enrollment,R.string.server,InputType.TYPE_CLASS_TEXT|InputType.TYPE_TEXT_VARIATION_URI);

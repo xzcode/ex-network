@@ -12,7 +12,7 @@ This branch is intentionally not merged into master and is not a Release. Prior 
 Local source /app/agent/network-ex-m8b-20261126/src-m9-security; scanner logs in artifacts/m9/govulncheck-pion4.txt and govulncheck-pion4-final.txt. Prior baseline native artifacts are documented in master docs/M9_IMPLEMENTATION.md.
 
 ## Follow-up diagnosis
-A local, uncommitted experiment in src-m9-security added bounded phase-only last_failure diagnostics and a shorter jittered retry interval. The rerun passed initial direct, actual TCP/UDP, and five-second fallback. This experimental rerun also failed; last observed phase was checking, not signaling. Experiment not included in this branch commit. Preserve stable branch and diagnose candidate pair/underlay NAT timing. Candidate native rebuild jobs: https://github.com/xzcode/network-ex/actions/runs/45793582716 and https://github.com/xzcode/network-ex/actions/runs/45793582571. They build commit 3492d03; documentation-only follow-up does not trigger duplicate builds.
+A local, uncommitted experiment in src-m9-security added bounded phase-only last_failure diagnostics and a shorter jittered retry interval. The rerun passed initial direct, actual TCP/UDP, and five-second fallback. This experimental rerun also failed; last observed phase was checking, not signaling. Experiment not included in this branch commit. Preserve stable branch and diagnose candidate pair/underlay NAT timing. Candidate native rebuild jobs: https://github.com/xzcode/ex-network/actions/runs/45793582716 and https://github.com/xzcode/ex-network/actions/runs/45793582571. They build commit 3492d03; documentation-only follow-up does not trigger duplicate builds.
 
 
 ## M9c follow-up (2026-11-26)

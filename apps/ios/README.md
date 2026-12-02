@@ -1,4 +1,4 @@
-# Network EX iOS (M8c candidate)
+# EX Network iOS (M8c candidate)
 
 The SwiftUI application, Objective-C NEPacketTunnelProvider, Go packet queue and Keychain bridge are implemented as source. The Go iOS package and Objective-C bindings have been generated successfully on Linux; the native Xcode build and signed iPhone installation have NOT been run.
 

@@ -18,14 +18,14 @@ func valid(path string) bool {
 }
 func Listen(path string, gid int) (net.Listener, error) {
 	if !valid(path) {
-		return nil, errors.New("invalid local Network EX named pipe")
+		return nil, errors.New("invalid local EX Network named pipe")
 	}
 	// Only LocalSystem and elevated local administrators are authorized.
 	return winio.ListenPipe(path, &winio.PipeConfig{SecurityDescriptor: "D:P(A;;GA;;;SY)(A;;GA;;;BA)", MessageMode: false, InputBufferSize: 65536, OutputBufferSize: 65536})
 }
 func Dial(ctx context.Context, path string) (net.Conn, error) {
 	if !valid(path) {
-		return nil, errors.New("invalid local Network EX named pipe")
+		return nil, errors.New("invalid local EX Network named pipe")
 	}
 	c, e := winio.DialPipeContext(ctx, path)
 	if e != nil {

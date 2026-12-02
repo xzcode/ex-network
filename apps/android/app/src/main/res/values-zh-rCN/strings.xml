@@ -1,5 +1,5 @@
 <resources>
- <string name="app_name">Network EX</string>
+ <string name="app_name">EX Network</string>
  <string name="subtitle">私有虚拟网络 · 中继传输</string>
  <string name="server">管理服务 HTTPS 地址</string>
  <string name="device">设备名称</string>
@@ -14,7 +14,7 @@
  <string name="no_profile">尚未注册设备</string>
  <string name="profile_ready">设备已注册，连接后获取当前授权。</string>
  <string name="session_wait">正在启动虚拟网络…</string>
- <string name="notification_title">Network EX 私有网络</string>
+ <string name="notification_title">EX Network 私有网络</string>
  <string name="notification_text">后台虚拟网络服务运行中</string>
  <string name="permission_denied">未授予 VPN 权限</string>
  <string name="not_full_vpn">当前仅接管获准的私有设备地址，其他流量仍使用原有网络。本版本不是全流量互联网 VPN。</string>

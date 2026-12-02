@@ -27,6 +27,6 @@ $exe = Join-Path $bin 'network-ex-agent.exe'
 Copy-Item -LiteralPath $Agent -Destination $exe
 Copy-Item -LiteralPath $Wintun -Destination (Join-Path $bin 'wintun.dll')
 $command = '"' + $exe + '" daemon -state-root "' + $root + '" -interface nex0'
-New-Service -Name NetworkEXAgent -DisplayName 'Network EX Agent' -BinaryPathName $command -StartupType Automatic
+New-Service -Name NetworkEXAgent -DisplayName 'EX Network Agent' -BinaryPathName $command -StartupType Automatic
 Start-Service -Name NetworkEXAgent
 Write-Host 'M4 developer build: the named pipe currently requires elevated local administrators. Standard-user group authorization and driver installation verification are pending.'

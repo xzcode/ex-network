@@ -40,7 +40,7 @@ jobs:
           (cd artifacts && shasum -a 256 *.zip > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
-          name: network-ex-ios-unsigned
+          name: ex-network-ios-unsigned
           path: artifacts/
           if-no-files-found: error
           retention-days: 7
