@@ -76,7 +76,7 @@ def getadmin():return login("test-admin",(d/"password").read_text().strip())
 cmd=sys.argv[1]
 if cmd=="setup":
  assert api("/healthz")["status"]=="ok"
- with urllib.request.urlopen(base,context=ctx) as r:assert b"Network EX" in r.read() and "script-src 'self'" in r.headers["Content-Security-Policy"]
+ with urllib.request.urlopen(base,context=ctx) as r:assert b"EX Network" in r.read() and "script-src 'self'" in r.headers["Content-Security-Policy"]
  api("/api/v1/networks",expect=401)
  t=getadmin()
  u=api("/api/v1/users","POST",dict(login="member1",password="m3-member-strong-password"),t,201)

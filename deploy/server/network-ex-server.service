@@ -1,5 +1,5 @@
 [Unit]
-Description=Network EX server (development)
+Description=EX Network server (development)
 After=network-online.target
 Wants=network-online.target
 

@@ -1,6 +1,8 @@
-# Network EX
+# EX Network
 
-<img src="assets/ex-brand/icon.png" width="80" height="80" alt="Network EX logo" />
+<img src="assets/ex-brand/icon.png" width="80" height="80" alt="EX Network logo" />
+
+[Repository](https://github.com/xzcode/ex-network) · [Naming and compatibility](docs/EX_NETWORK_NAMING.md)
 
 自主开发的跨平台虚拟局域网工具：端到端加密、P2P 直连优先、中继兜底、完全自托管。
 

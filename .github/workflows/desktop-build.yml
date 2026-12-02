@@ -75,7 +75,7 @@ jobs:
           python scripts/collect-desktop-artifacts.py "${{ matrix.target }}" "${{ matrix.label }}"
       - uses: actions/upload-artifact@v4
         with:
-          name: network-ex-desktop-${{ matrix.label }}
+          name: ex-network-desktop-${{ matrix.label }}
           path: artifacts/desktop-${{ matrix.label }}/
           if-no-files-found: error
           retention-days: 7

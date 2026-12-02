@@ -380,7 +380,7 @@ func Run(ctx context.Context, o Options) (runErr error) {
 		// On unexpected terminal error keep the opt-in filter. Releasing it
 		// automatically could send a selected destination via the physical route.
 		if len(o.ExitTargets) > 0 && ctx.Err() == nil && runErr != nil {
-			runErr = errors.Join(runErr, errors.New("exit protection retained after failure; root must inspect and remove the Network EX nft table before reconnecting"))
+			runErr = errors.Join(runErr, errors.New("exit protection retained after failure; root must inspect and remove the EX Network nft table before reconnecting"))
 			return
 		}
 		if e := cleanupExit(); e != nil {

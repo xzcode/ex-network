@@ -1,5 +1,5 @@
 [Unit]
-Description=Network EX managed network agent
+Description=EX Network managed network agent
 After=network-online.target
 Wants=network-online.target
 

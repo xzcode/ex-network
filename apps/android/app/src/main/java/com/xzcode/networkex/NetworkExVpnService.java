@@ -202,7 +202,7 @@ public final class NetworkExVpnService extends VpnService {
                 InetAddress local=privateIPv4(spec.getString("address")); rejectOverlap(local);
                 if(spec.getInt("mtu")!=1280) throw new IllegalArgumentException("Invalid MTU");
                 JSONArray routes=spec.getJSONArray("routes");if(routes.length()>64)throw new IllegalArgumentException("Too many routes");
-                Builder b = new Builder().setSession("Network EX").setMtu(1280).setBlocking(false)
+                Builder b = new Builder().setSession("EX Network").setMtu(1280).setBlocking(false)
                     .addAddress(local,32).allowFamily(OsConstants.AF_INET6)
                     .addDisallowedApplication(getPackageName());
                 // Protect app/control traffic as a second boundary in addition to

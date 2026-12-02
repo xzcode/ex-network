@@ -61,7 +61,7 @@ for ref, comp in sorted(components.items()):
     for p in candidates:
         shutil.copy2(p, dest / p.name)
     comp.setdefault("properties", []).append({"name":"network-ex:license-notice-directory","value":str(dest.relative_to(out))})
-bom={"bomFormat":"CycloneDX","specVersion":"1.5","version":1,"metadata":{"component":{"type":"application","name":"Network EX Linux development","version":version},"properties":[{"name":"network-ex:scope","value":"linked Go modules only; C/OS dependencies require separate review"}]},"components":list(components.values()),"dependencies":dependencies}
+bom={"bomFormat":"CycloneDX","specVersion":"1.5","version":1,"metadata":{"component":{"type":"application","name":"EX Network Linux development","version":version},"properties":[{"name":"network-ex:scope","value":"linked Go modules only; C/OS dependencies require separate review"}]},"components":list(components.values()),"dependencies":dependencies}
 (out/"sbom-go.cdx.json").write_text(json.dumps(bom,indent=2)+"\n",encoding="utf-8")
 (out/"LICENSE_REVIEW.txt").write_text("Project licensing is not selected. Third-party notice capture is not legal approval.\nReview C SQLite source, Go standard library, OS libraries and all other platform dependencies separately.\nModules missing top-level notice files:\n"+("\n".join(missing) or "(none)")+"\n",encoding="utf-8")
 print("Binary-derived SBOM:",len(components),"components;",len(missing),"missing notices")

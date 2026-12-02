@@ -1,4 +1,4 @@
-# Network EX Linux development packaging
+# EX Network Linux development packaging
 
 Development/testing only. This package does not grant an open-source license to the project, does not certify production security, and is not a published Release.
 
