@@ -1,11 +1,17 @@
 name: Desktop native development builds
 on:
   workflow_dispatch:
+    inputs:
+      legacy_name_migration:
+        description: 'Validate migration from the retained original Linux installer (while available)'
+        type: boolean
+        default: false
   push:
     branches: [master]
-    paths: ['.github/workflows/desktop-build.yml', 'apps/desktop/package-lock.json']
+    paths: ['.github/workflows/desktop-build.yml', 'apps/desktop/package-lock.json', 'apps/desktop/src-tauri/tauri.conf.json', 'scripts/test-linux-name-migration.py']
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: desktop-build-${{ github.ref }}
   cancel-in-progress: true
@@ -73,9 +79,53 @@ jobs:
         shell: bash
         run: |
           python scripts/collect-desktop-artifacts.py "${{ matrix.target }}" "${{ matrix.label }}"
+      - name: Verify renamed native package metadata
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ runner.os }}" = Linux ]; then
+            deb=$(find artifacts/desktop-linux-x64 -maxdepth 1 -type f -name '*.deb' -print)
+            test -f "$deb"
+            test "$(dpkg-deb -f "$deb" Package)" = ex-network
+            for field in Conflicts Replaces Provides; do
+              dpkg-deb -f "$deb" "$field" | grep -Eq '(^|, *)network-ex(,|$)'
+            done
+          elif [ "${{ runner.os }}" = macOS ]; then
+            plist="apps/desktop/src-tauri/target/${{ matrix.target }}/release/bundle/macos/EX Network.app/Contents/Info.plist"
+            test -f "$plist"
+            test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$plist")" = 'EX Network'
+            test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$plist")" = com.xzcode.networkex
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ex-network-desktop-${{ matrix.label }}
           path: artifacts/desktop-${{ matrix.label }}/
           if-no-files-found: error
+          retention-days: 7
+
+      - name: Verify exact previous Linux artifact
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/master' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[name migration]')) || inputs.legacy_name_migration == true)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/15103511235" | python -c 'import json,sys; a=json.load(sys.stdin); assert not a["expired"] and a["name"]=="network-ex-desktop-linux-x64" and a["workflow_run"]["id"]==45791414659 and a["workflow_run"]["head_sha"]=="8217de69f332ea5413aa23b34fd9ed1d7f1ae2c7" and a["digest"]=="sha256:afb65ac77a56a056c42adc264913ddb1f6c552577545868496254f992a72a78b"'
+      - uses: actions/download-artifact@v4
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/master' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[name migration]')) || inputs.legacy_name_migration == true)
+        with:
+          name: network-ex-desktop-linux-x64
+          run-id: 45791414659
+          github-token: ${{ github.token }}
+          path: legacy-artifact
+      - name: Install old package and validate native APT transition
+        if: runner.os == 'Linux' && github.ref == 'refs/heads/master' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[name migration]')) || inputs.legacy_name_migration == true)
+        shell: bash
+        run: python3 scripts/test-linux-name-migration.py legacy-artifact artifacts/desktop-linux-x64 artifacts/name-migration/result.json
+      - uses: actions/upload-artifact@v4
+        if: always() && runner.os == 'Linux' && github.ref == 'refs/heads/master' && ((github.event_name == 'push' && contains(github.event.head_commit.message, '[name migration]')) || inputs.legacy_name_migration == true)
+        with:
+          name: ex-network-linux-name-migration-evidence
+          path: artifacts/name-migration/result.json
+          if-no-files-found: warn
           retention-days: 7

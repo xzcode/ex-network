@@ -1,6 +1,9 @@
 name: Android debug build
 on:
   workflow_dispatch:
+  push:
+    branches: [master]
+    paths: ['.github/workflows/android-build.yml']
 
 permissions:
   contents: read
@@ -31,9 +34,13 @@ jobs:
           export ANDROID_NDK_HOME="$ANDROID_HOME/ndk/27.2.12479018"
           go test ./...
           bash scripts/build-android.sh
+          apk=apps/android/app/build/outputs/apk/debug/app-debug.apk
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$apk" > "$RUNNER_TEMP/ex-network-apk-metadata.txt"
+          grep -F "package: name='com.xzcode.networkex'" "$RUNNER_TEMP/ex-network-apk-metadata.txt"
+          grep -Fx "application-label:'EX Network'" "$RUNNER_TEMP/ex-network-apk-metadata.txt"
           mkdir -p artifacts
-          cp apps/android/app/build/outputs/apk/debug/app-debug.apk artifacts/Network-EX-Android-debug.apk
-          (cd artifacts && sha256sum Network-EX-Android-debug.apk > SHA256SUMS)
+          cp "$apk" artifacts/EX-Network-Android-debug.apk
+          (cd artifacts && sha256sum EX-Network-Android-debug.apk > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
           name: ex-network-android-debug

@@ -44,6 +44,19 @@
       "nsis": {
         "installerHooks": "windows/legacy-name-guard.nsh"
       }
+    },
+    "linux": {
+      "deb": {
+        "conflicts": [
+          "network-ex"
+        ],
+        "replaces": [
+          "network-ex"
+        ],
+        "provides": [
+          "network-ex"
+        ]
+      }
     }
   }
 }

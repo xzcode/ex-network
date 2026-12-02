@@ -35,8 +35,12 @@ jobs:
           test -f "$app/NetworkEX"
           test -d "$app/PlugIns/PacketTunnel.appex"
           file "$app/NetworkEX" "$app/PlugIns/PacketTunnel.appex/PacketTunnel"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$app/Info.plist")" = 'EX Network'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/Info.plist")" = com.xzcode.networkex
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$app/PlugIns/PacketTunnel.appex/Info.plist")" = 'EX Network Packet Tunnel'
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleIdentifier' "$app/PlugIns/PacketTunnel.appex/Info.plist")" = com.xzcode.networkex.packet-tunnel
           mkdir -p artifacts
-          ditto -c -k --sequesterRsrc --keepParent "$app" artifacts/Network-EX-iOS-unsigned.zip
+          ditto -c -k --sequesterRsrc --keepParent "$app" artifacts/EX-Network-iOS-unsigned.zip
           (cd artifacts && shasum -a 256 *.zip > SHA256SUMS)
       - uses: actions/upload-artifact@v4
         with:
