@@ -1,68 +1,74 @@
 {
-  "brand_version": "1.0",
-  "revision": "v1.0.0-rollout.1",
+  "brand_version": "2.0",
+  "revision": "2.4",
   "repository": "xzcode/ex-brand",
-  "commit": "7086bb1e6c74a72b023703cd52630376118e7777",
+  "commit": "d323d9f81769b0c82ec561887cd49130a57c15c4",
   "product": "network-ex",
-  "native_sha256": "ba050a988f123c47e17360cb0a23d0d9cbe700732fa72c82856f5575066ff7fb",
-  "quality": "approved source-derived raster exports; not native HD",
+  "native_sha256": "ee286c219cd525943680981632a894945a5f202465a2f6b252aef5a0fa9b7a8f",
+  "quality": "Verified approved raster source, transparent platform exports; larger sizes interpolated.",
+  "current_asset_id": "ex-network",
+  "source_sha256": "6ed992c99e327e1bc49e0550c62f213e0842a1e8f972a0b520e03d42a1bdc8de",
   "files": {
     "assets/ex-brand/icon.png": {
-      "sha256": "ba050a988f123c47e17360cb0a23d0d9cbe700732fa72c82856f5575066ff7fb",
-      "source": "icons/network-ex/native.png"
-    },
-    "apps/desktop/src-tauri/icons/32x32.png": {
-      "sha256": "c098c62963ea0d97076a5ec3540ba83627240dce71cef449ff3b10e8756a0c1d",
-      "source": "icons/network-ex/32.png"
-    },
-    "apps/desktop/src-tauri/icons/128x128.png": {
-      "sha256": "3c94867be958776fc7e5ace83e28d3f71695ab3843128c2b6d20f3b3ba874382",
-      "source": "icons/network-ex/128.png"
-    },
-    "apps/desktop/src-tauri/icons/128x128@2x.png": {
-      "sha256": "dacf595afbb77edcec7b802d5a88172c306ab6a3b30112d5f4cc3ef7012b9aaf",
-      "source": "icons/network-ex/256.png"
-    },
-    "apps/desktop/src-tauri/icons/icon.ico": {
-      "sha256": "5bf59eaf80de8488a8d2a2b3692fa0a1216e5e0c18fecae18200acd14fcb359f",
-      "source": "icons/network-ex/icon.ico"
-    },
-    "apps/desktop/src-tauri/icons/icon.icns": {
-      "sha256": "42a3e7af766698e49c4b51b8bc996a298f51b635941f0953d39dd08058557a08",
-      "source": "icons/network-ex/icon.icns"
-    },
-    "apps/desktop/src-tauri/icons/icon.png": {
-      "sha256": "4ac37ff70902b9a59edd058e195bf8cad467e1bb41a5d445d5b56b6b4f4cd32f",
-      "source": "icons/network-ex/512.png"
+      "sha256": "ee286c219cd525943680981632a894945a5f202465a2f6b252aef5a0fa9b7a8f",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/native.png"
     },
     "apps/desktop/public/ex-brand.png": {
-      "sha256": "ba050a988f123c47e17360cb0a23d0d9cbe700732fa72c82856f5575066ff7fb",
-      "source": "icons/network-ex/native.png"
+      "sha256": "ee286c219cd525943680981632a894945a5f202465a2f6b252aef5a0fa9b7a8f",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/native.png"
+    },
+    "apps/desktop/src-tauri/icons/128x128.png": {
+      "sha256": "d0850b52c504d5119e769873c159b0927e624b31bae1300034d3424466988bde",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/128.png"
+    },
+    "apps/desktop/src-tauri/icons/128x128@2x.png": {
+      "sha256": "54d48b1be9328a7472205838af20ff31b6d401c78d85d39bb72af714dc3e2f71",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/256.png"
+    },
+    "apps/desktop/src-tauri/icons/32x32.png": {
+      "sha256": "3e6e4eaa346267dacf6a177dac85953c915f2e2c6e25140aca82436bb5ab9296",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/32.png"
+    },
+    "apps/desktop/src-tauri/icons/icon.icns": {
+      "sha256": "3a1957c0f340171e8f4f185ab15cb8d416d4e5fbdb9b0c97a781c1d2898c7d22",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/icon.icns"
+    },
+    "apps/desktop/src-tauri/icons/icon.ico": {
+      "sha256": "9824e046d33fa9b6f3d94c6fcc5b47c9a2365bed6fe4e84360b120d876e3024b",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/icon.ico"
+    },
+    "apps/desktop/src-tauri/icons/icon.png": {
+      "sha256": "273d673bd1a5164b3eafcddc7d81e022d7ebc9c1154df3ac60b1069f34b9b522",
+      "source": "design/v2.0/rollout/v2.4/icons/ex-network/512.png"
+    },
+    "apps/desktop/src/assets/logo.svg": {
+      "sha256": "7a4fcbb49b510d09abcce13552cf48f618cd83021a7b21d5078c0f4d043a7724",
+      "source": "SVG wrapper of design/v2.0/rollout/v2.4/icons/ex-network/native.png"
     },
     "apps/android/app/src/main/res/mipmap-mdpi/ex_brand_launcher.png": {
-      "sha256": "c534f370093d1f45ce7b90de094277f56b04c9274a3e73f57f2d7095ee8dedd4",
-      "source": "Android launcher density export from locked native PNG"
+      "sha256": "643e2bcbcc6f2c95cba730187afcbc5232daddbae92227368fa86cab3393b477",
+      "source": "derived from ex-network/source.png; 48px transparent"
     },
     "apps/android/app/src/main/res/mipmap-hdpi/ex_brand_launcher.png": {
-      "sha256": "72e67fe016f4714976c4e58e64220f89975e37c749431eec64a5b9bdb21ab45f",
-      "source": "Android launcher density export from locked native PNG"
+      "sha256": "5e7b9a5c3b15842ca517567c36dac6c137aaeb38686fb6e97d9814acc16f3d56",
+      "source": "derived from ex-network/source.png; 72px transparent"
     },
     "apps/android/app/src/main/res/mipmap-xhdpi/ex_brand_launcher.png": {
-      "sha256": "754263812601b107ca1d73176a3ddff91539abb1d2a71968daa3ad0394a5a982",
-      "source": "Android launcher density export from locked native PNG"
+      "sha256": "8c4af8ad40e2298ef7609d68bc0d9b28acec782badde5f29a06330f8ed35d456",
+      "source": "derived from ex-network/source.png; 96px transparent"
     },
     "apps/android/app/src/main/res/mipmap-xxhdpi/ex_brand_launcher.png": {
-      "sha256": "dcbd02ef2fc044f6a0c09dc0ee8ea7a13bea08377cf072cb4d1529fd32b5b702",
-      "source": "Android launcher density export from locked native PNG"
+      "sha256": "f8d6b0fbf20b85a484caf4f2ae4dcb8e8615eb12bebf3f79a4fa92db5f737836",
+      "source": "derived from ex-network/source.png; 144px transparent"
     },
     "apps/android/app/src/main/res/mipmap-xxxhdpi/ex_brand_launcher.png": {
-      "sha256": "e3bf18bf2899f4ce13f80d2bcff6dd39c56ed83cd123c7665f8b903bcb92d26a",
-      "source": "Android launcher density export from locked native PNG"
+      "sha256": "9bead1b98c8a0568ce1aea9455ef002506ff5e8ea0f3c66c0ec6c92ebdae2865",
+      "source": "derived from ex-network/source.png; 192px transparent"
     },
     "apps/ios/App/Assets.xcassets/AppIcon.appiconset/AppIcon.png": {
-      "sha256": "2b29af51d126b36cb51d6e9de4a6f7be8fc6d313db7859c064afd047ecd754be",
-      "source": "iOS opaque export: same locked artwork with dark transparent-canvas matte"
+      "sha256": "64a94933756ecf6174ca69afe7feef7ba647bd8f3c920d13dcb742baae5868a3",
+      "source": "derived from ex-network/source.png; 1024px opaque"
     }
   },
-  "notes": "All product logos use the same locked artwork. Existing system status/notification glyphs are not product logos. Android and iOS launcher resources are source-wired; actual mobile packaging/display remains to be tested."
+  "notes": "Existing status/tray glyphs and application identifiers are unchanged. Mobile builds and native shell appearance still require platform verification."
 }
