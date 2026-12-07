@@ -1,0 +1,23 @@
+name: Owner-approved icon build request
+on:
+  push:
+    branches: [release-control/icon-20261207]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  dispatch:
+    if: github.repository == 'xzcode/ex-network'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Start existing maintained workflows on the reviewed master source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          actual=$(gh api "repos/$GITHUB_REPOSITORY/branches/master" --jq .commit.sha)
+          [[ "$actual" == 35cbeb697a* ]]
+          gh workflow run desktop-build.yml --repo "$GITHUB_REPOSITORY" --ref master
+          gh workflow run android-build.yml --repo "$GITHUB_REPOSITORY" --ref master
+          gh workflow run ios-build.yml --repo "$GITHUB_REPOSITORY" --ref master
